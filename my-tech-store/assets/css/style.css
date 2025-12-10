@@ -1,0 +1,530 @@
+/* Reset một số mặc định trình duyệt */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+}
+
+
+
+
+/* class add cho js */
+/* Nền mờ toàn trang */
+#overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+  }
+
+#danh-muc.highlight {
+    position: relative;
+    z-index: 1000;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.9);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+  }
+
+
+
+/* Navbar chính */
+header {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: #1e1e2f;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.navbar {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 12px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    color: #fff;
+}
+
+/* Logo */
+.navbar__logo {
+    display: flex;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.navbar__logo--bold {
+    color: #fff;
+}
+
+.navbar__logo--light {
+    color: #6A7EFC;
+    font-weight: 300;
+    margin-left: 5px;
+}
+
+/* Danh mục */
+.navbar__doanhmuc {
+    width: 10%;
+    display: flex;
+    align-items: center;
+    justify-content: right;
+    position: relative;
+    margin-left: 35px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.navbar__doanhmuc i {
+    font-size: 20px;
+    margin-right: 6px;
+}
+
+.navbar__doanhmuc span.tooltip {
+    position: absolute;
+    bottom: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #fff;
+    color: #6A7EFC;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+}
+
+.navbar__doanhmuc:hover {
+    color: #6A7EFC;
+}
+
+.navbar__doanhmuc:hover span.tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Tìm kiếm */
+.search-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    padding: 8px 16px;
+}
+
+.navbar__search-bar {
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+    border-radius: 20px;
+    padding: 6px 12px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.navbar__search-bar input {
+    border: none;
+    outline: none;
+    flex: 1;
+    padding: 6px 10px;
+    font-size: 14px;
+    border-radius: 20px;
+}
+
+.navbar__search-bar i {
+    color: #6A7EFC;
+    font-size: 16px;
+    cursor: pointer;
+    margin-left: 6px;
+}
+
+/* Icon phải */
+.navbar__icons {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-shrink: 0;
+}
+
+.navbar__icons > div {
+    position: relative;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.navbar__icons > div i {
+    font-size: 18px;
+}
+
+.navbar__icons > div span.tooltip {
+    position: absolute;
+    bottom: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #fff;
+    color: #6A7EFC;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+}
+
+.navbar__icons > div:hover {
+    color: #6A7EFC;
+}
+
+.navbar__icons > div:hover span.tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .navbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .search-container {
+        order: 3;
+        width: 100%;
+    }
+
+    .navbar__icons {
+        order: 2;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .navbar__logo {
+        order: 1;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .navbar__doanhmuc {
+        order: 4;
+        justify-content: center;
+        width: 100%;
+    }
+}
+/* Responsive đơn giản */
+
+
+
+/* Doanh mục home */
+/* Responsive đơn giản */
+.categorybanner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px;
+}
+
+@media (min-width: 768px) {
+    .categorybanner {
+        grid-template-columns: 25% 50% 25%;
+        padding: 20px 40px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .categorybanner {
+        grid-template-columns: 25% 47% 22%;
+        padding: 20px 150px;
+    }
+}
+
+.categorybanner__sidebar-category {
+    width: 100%;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 10px 0;
+    box-shadow: 0 0 6px rgba(0,0,0,0.3);
+    font-family: Arial, sans-serif;
+}
+
+.categorybanner__sidebar-category ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.categorybanner__sidebar-category li {
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.categorybanner__sidebar-category li i {
+    margin-right: 10px;
+    font-size: 16px;
+    color: #6A7EFC;
+}
+
+.categorybanner__sidebar-category li span {
+    font-size: 14px;
+    color: #333;
+}
+
+.categorybanner__sidebar-category li:hover {
+    background-color: #f0f4ff;
+}
+
+.categorybanner__bannerbig {
+    width: 100%;
+    box-shadow: 0 0 6px rgba(0,0,0,0.3);
+}
+
+.slider {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-height: 400px;
+}
+
+.slider__wrapper {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slider__item {
+    min-width: 100%;
+    transition: opacity 0.5s;
+}
+
+.slider__item img {
+    width: 100%;
+    display: block;
+    object-fit: cover; /* hoặc contain tùy nhu cầu */
+}
+
+.slider__prev,
+.slider__next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    color: white;
+    padding: 10px;
+    cursor: pointer;
+    border: none;
+    font-size: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+}
+
+.slider__prev {
+    left: 10px;
+}
+
+.slider__next {
+    right: 10px;
+}
+
+.slider:hover .slider__prev,
+.slider:hover .slider__next {
+    opacity: 1;
+    visibility: visible;
+}
+
+.slider__dots {
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.slider__dots .dot {
+    width: 12px;
+    height: 12px;
+    margin: 0 5px;
+    border-radius: 50%;
+    background-color: #ccc;
+    cursor: pointer;
+}
+
+.slider__dots .dot.active {
+    background-color: red;
+}
+
+.slider__tabs {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #fff;
+    border-top: 1px solid #eee;
+    border-bottom: 2px solid red;
+    padding: 10px 0;
+    gap: 30px;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.slider__tabs .tab {
+    text-align: center;
+    cursor: pointer;
+    min-width: 150px;
+    font-size: 13px;
+    line-height: 1.2;
+    transition: all 0.2s ease;
+}
+
+.slider__tabs .tab strong {
+    display: block;
+    color: #000;
+    font-weight: 700;
+}
+
+.slider__tabs .tab span {
+    color: #777;
+    font-size: 12px;
+}
+
+.slider__tabs .tab.active strong {
+    color: red;
+}
+
+.categorybanner__bannersmall {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 100%;
+    margin-left: 0;
+}
+
+@media (min-width: 768px) {
+    .categorybanner__bannersmall {
+        margin-left: 12px;
+    }
+}
+
+.bannersmall__item {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 6px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+}
+
+.bannersmall__item img {
+    width: 100%;
+    display: block;
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+    object-fit: cover; /* hoặc contain tùy nhu cầu */
+}
+
+.bannersmall__item:hover img {
+    transform: scale(1.02);
+}
+
+
+
+
+/* products*/
+.productscontainer section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+  gap: 5px;
+  padding: 16px 150px;
+}
+.productscontainer__namelist{
+    padding: 16px 150px;
+}
+.product-card {
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.3s ease;
+  max-width: 275px;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+.product-card img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.product-card .product-name {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 8px 0;
+  text-align: center;
+}
+
+.product-card .price {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.product-card .new-price {
+  color: red;
+  font-weight: bold;
+}
+
+.product-card .old-price {
+  text-decoration: line-through;
+  color: #999;
+  font-size: 0.9rem;
+}
+
+.product-card .installment {
+  color: green;
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+.product-card .desc {
+  font-size: 0.85rem;
+  color: #666;
+  text-align: center;
+  margin-top: 6px;
+}
+
+.product-card .rating {
+  margin-top: 6px;
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+.product-card .wishlist {
+  margin-left: 8px;
+  cursor: pointer;
+}
+

@@ -1,0 +1,7 @@
+2025-06-18 14:43:14 - PDO Error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'pv.stock' in 'field list'
+2025-06-18 14:43:18 - PDO Error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'pv.stock' in 'field list'
+2025-06-18 14:43:51 - PDO Error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'pv.stock' in 'field list'
+2025-06-18 14:43:56 - PDO Error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'pv.stock' in 'field list'
+2025-06-18 14:43:59 - PDO Error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'pv.stock' in 'field list'
+2025-06-18 14:44:50 - PDO Error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'pv.stock' in 'field list'
+2025-06-18 14:44:52 - PDO Error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'pv.stock' in 'field list'
